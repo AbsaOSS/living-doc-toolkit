@@ -8,11 +8,11 @@ deptry==0.25.1
 mypy==2.4.1
 mypy-extensions==1.2.0
 pylint==4.1.4
-ruff==0.17.5
+ruff==0.17.6
 
 # Test runner (`make test coverage`).
 pytest==9.2.0
 pytest-cov==7.1.0
 
 # `tests/test_action_yml.py` parses `action.yml`.
-PyYAML==6.0.3
+PyYAML==6.0.4
