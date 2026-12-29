@@ -25,7 +25,7 @@ Read before: [README](README.md) · Next: [Contributing](CONTRIBUTING.md)
 ## Setup
 
 1. Clone the repository: `git clone https://github.com/AbsaOSS/living-doc-toolkit.git`, then `cd living-doc-toolkit`.
-2. Use Python 3.10 or later (3.12 or later to run `make format-check`, `lint` and `types`: Black 26 needs it); create and activate a venv: `python3 -m venv .venv`, then `source .venv/bin/activate`.
+2. Use Python 3.10 or later; create and activate a venv: `python3 -m venv .venv`, then `source .venv/bin/activate`.
 3. Run `make install`: `requirements-dev.txt`, then every package editable with its `[dev]` extra, in dependency order → `Makefile::install`
 
 - The supported floor is 3.10, `requires-python = ">=3.10"` in every package; CI runs 3.10 to 3.14 → `packages/core/pyproject.toml::requires-python`
@@ -274,8 +274,8 @@ What differs from `living-doc-generator-markdown`:
   - Why: a manual run is a request to re-check the branch, whatever its last commit touched.
 - `PR Requirements` skips a pull request Dependabot opened → `.github/workflows/check-pr-requirements.yml::dependabot[bot]`
   - Why: Dependabot cannot give the issue-number title, the template's sections, a closing reference or a ticket branch.
-- `format-check`, `lint`, `types`, `deptry` and `no-vendored-schemas` run once, on Python 3.12, over every package and the root.
-  - Why: they give the same result on every interpreter; Black 26 needs Python ≥ 3.12, and mypy, Ruff and Pylint still target the 3.10 floor.
+- `format-check`, `lint`, `types`, `deptry` and `no-vendored-schemas` run once, on Python 3.10, over every package and the root.
+  - Why: they give the same result on every interpreter, and on the floor a syntax newer than 3.10 fails.
 - `make coverage` runs on Python 3.10 to 3.14.
   - Why: the action runs on whatever Python ≥ 3.10 the caller puts on `PATH`.
 - `integration.yml`'s jobs run the action through `uses: ./` over the committed fixtures; they have no local form, as they need a GitHub runner.
