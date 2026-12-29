@@ -20,7 +20,10 @@ jobs:
     name: PR Requirements
     # Dependabot cannot give the issue-number title, the template's sections, a closing reference or a ticket
     # branch. The author, not github.actor, so a person pushing to or labelling its branch keeps the skip.
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    # Infrastructure updates (the agd update pull request) opt out with the `infrastructure` label.
+    if: >-
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      !contains(github.event.pull_request.labels.*.name, 'infrastructure')
     runs-on: ubuntu-latest
     steps:
       - name: Check PR requirements
